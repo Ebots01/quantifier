@@ -67,7 +67,6 @@ class PdfGenerator {
                 ],
               ),
             ),
-
             pw.SizedBox(height: 24),
 
             // Sample Image
@@ -93,7 +92,6 @@ class PdfGenerator {
                 ],
               ),
             ),
-
             pw.SizedBox(height: 32),
 
             // Results Table
@@ -102,11 +100,10 @@ class PdfGenerator {
               style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(height: 10),
-
             pw.Table(
               border: pw.TableBorder.all(color: PdfColors.grey),
               children: [
-                _buildTableRow('Parameter', 'Value', isHeader: true),
+                _buildTableRow('Parameter', 'Value', null, true),
                 _buildTableRow(
                   'Tube Diameter',
                   '${data.tubeDiameter.toStringAsFixed(2)} mm',
@@ -129,7 +126,6 @@ class PdfGenerator {
                 ),
               ],
             ),
-
             pw.SizedBox(height: 24),
 
             // Color Analysis
@@ -138,11 +134,10 @@ class PdfGenerator {
               style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(height: 10),
-
             pw.Table(
               border: pw.TableBorder.all(color: PdfColors.grey),
               children: [
-                _buildTableRow('Color Space', 'Values', isHeader: true),
+                _buildTableRow('Color Space', 'Values', null, true),
                 _buildTableRow(
                   'RGB',
                   '(${rgb.red}, ${rgb.green}, ${rgb.blue})',
@@ -155,7 +150,6 @@ class PdfGenerator {
                 ),
               ],
             ),
-
             pw.SizedBox(height: 24),
 
             // Quality Assessment
@@ -164,7 +158,6 @@ class PdfGenerator {
               style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
             ),
             pw.SizedBox(height: 10),
-
             pw.Container(
               padding: pw.EdgeInsets.all(12),
               decoration: pw.BoxDecoration(
@@ -186,10 +179,9 @@ class PdfGenerator {
                 ],
               ),
             ),
-
             pw.SizedBox(height: 24),
 
-            // Historical Data Chart (Text representation)
+            // Historical Data Chart
             if (historyData.length > 1) ...[
               pw.Text(
                 'Recent Extraction History',
@@ -202,12 +194,7 @@ class PdfGenerator {
               pw.Table(
                 border: pw.TableBorder.all(color: PdfColors.grey),
                 children: [
-                  _buildTableRow(
-                    'Sample',
-                    'Volume (mL)',
-                    'Date',
-                    isHeader: true,
-                  ),
+                  _buildTableRow('Sample', 'Volume (mL)', 'Date', true),
                   ...historyData.take(5).map((record) {
                     final index = historyData.indexOf(record) + 1;
                     return _buildTableRow(
@@ -219,7 +206,6 @@ class PdfGenerator {
                 ],
               ),
             ],
-
             pw.SizedBox(height: 32),
 
             // Footer / Disclaimer
@@ -299,6 +285,7 @@ class PdfGenerator {
     if (!await directory.exists()) {
       await directory.create(recursive: true);
     }
+
     final timestamp = DateTime.now().millisecondsSinceEpoch;
     return File('${directory.path}/quantifier_report_$timestamp.pdf');
   }

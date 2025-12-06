@@ -1,5 +1,6 @@
 // lib/screens/smart_camera_screen.dart
 import 'dart:async';
+import 'dart:io'; // ADD THIS LINE
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -20,7 +21,7 @@ class SmartCameraScreen extends StatefulWidget {
 class _SmartCameraScreenState extends State<SmartCameraScreen> {
   late CameraController _controller;
   late Future<void> _initializeControllerFuture;
-  StreamSubscription? _accelerometerSubscription;
+  StreamSubscription<AccelerometerEvent>? _accelerometerSubscription;
 
   double _tiltX = 0.0;
   double _tiltY = 0.0;
@@ -50,7 +51,6 @@ class _SmartCameraScreenState extends State<SmartCameraScreen> {
       setState(() {
         _tiltX = event.x;
         _tiltY = event.y;
-
         // Check if phone is vertical (upright position)
         // When phone is vertical, X and Y should be near 0
         _isLevel = _tiltX.abs() < 0.8 && _tiltY.abs() < 0.8;
@@ -60,7 +60,6 @@ class _SmartCameraScreenState extends State<SmartCameraScreen> {
 
   Future<void> _captureImage() async {
     if (!_isLevel || _isCapturing) return;
-
     setState(() => _isCapturing = true);
 
     try {
@@ -106,10 +105,8 @@ class _SmartCameraScreenState extends State<SmartCameraScreen> {
               children: [
                 // Camera Preview
                 CameraPreview(_controller),
-
                 // 3x3 Grid Overlay
                 CustomPaint(painter: GridPainter(), child: Container()),
-
                 // Top status bar
                 Positioned(
                   top: MediaQuery.of(context).padding.top + 20,
@@ -137,7 +134,6 @@ class _SmartCameraScreenState extends State<SmartCameraScreen> {
                     ],
                   ),
                 ),
-
                 // Capture Button
                 Positioned(
                   bottom: 40,

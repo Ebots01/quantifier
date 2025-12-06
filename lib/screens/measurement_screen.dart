@@ -73,15 +73,15 @@ class _MeasurementScreenState extends State<MeasurementScreen> {
     // Check which line is being touched (with 20px tolerance)
     const tolerance = 20.0;
 
-    if ((localPos.x - leftWallX).abs() < tolerance) {
+    if ((localPos.dx - leftWallX).abs() < tolerance) {
       setState(() => _activeLine = 'leftWall');
-    } else if ((localPos.x - rightWallX).abs() < tolerance) {
+    } else if ((localPos.dx - rightWallX).abs() < tolerance) {
       setState(() => _activeLine = 'rightWall');
-    } else if ((localPos.y - topLimitY).abs() < tolerance) {
+    } else if ((localPos.dy - topLimitY).abs() < tolerance) {
       setState(() => _activeLine = 'topLimit');
-    } else if ((localPos.y - bottomLimitY).abs() < tolerance) {
+    } else if ((localPos.dy - bottomLimitY).abs() < tolerance) {
       setState(() => _activeLine = 'bottomLimit');
-    } else if ((localPos.y - interfaceY).abs() < tolerance) {
+    } else if ((localPos.dy - interfaceY).abs() < tolerance) {
       setState(() => _activeLine = 'interface');
     }
 
@@ -99,19 +99,19 @@ class _MeasurementScreenState extends State<MeasurementScreen> {
 
       switch (_activeLine) {
         case 'leftWall':
-          leftWallX = localPos.x.clamp(0, rightWallX - 50);
+          leftWallX = localPos.dx.clamp(0.0, rightWallX - 50);
           break;
         case 'rightWall':
-          rightWallX = localPos.x.clamp(leftWallX + 50, _imageSize.width);
+          rightWallX = localPos.dx.clamp(leftWallX + 50, _imageSize.width);
           break;
         case 'topLimit':
-          topLimitY = localPos.y.clamp(0, bottomLimitY - 50);
+          topLimitY = localPos.dy.clamp(0.0, bottomLimitY - 50);
           break;
         case 'bottomLimit':
-          bottomLimitY = localPos.y.clamp(topLimitY + 50, _imageSize.height);
+          bottomLimitY = localPos.dy.clamp(topLimitY + 50, _imageSize.height);
           break;
         case 'interface':
-          interfaceY = localPos.y.clamp(topLimitY, bottomLimitY);
+          interfaceY = localPos.dy.clamp(topLimitY, bottomLimitY);
           break;
       }
     });
@@ -423,7 +423,7 @@ class MeasurementOverlayPainter extends CustomPainter {
     final startX = leftWallX;
     final endX = rightWallX;
     final midX = (startX + endX) / 2;
-    final controlY = interfaceY + (curveFactor * 50); // Adjust curve height
+    final controlY = interfaceY + (curveFactor * 50);
 
     curvePath.moveTo(startX, interfaceY);
     curvePath.quadraticBezierTo(midX, controlY, endX, interfaceY);

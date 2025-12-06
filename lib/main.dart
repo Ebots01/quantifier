@@ -29,7 +29,6 @@ class QuantifierApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           primarySwatch: Colors.blue,
-          useMaterial3: true,
           brightness: Brightness.light,
 
           // AppBar Theme
@@ -56,14 +55,6 @@ class QuantifierApp extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
-            ),
-          ),
-
-          // Card Theme
-          cardTheme: CardTheme(
-            elevation: 4,
-            shape: RoundedRectanfleBorder(
-              borderRadius: BorderRadius.circular(12),
             ),
           ),
 
